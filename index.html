@@ -408,32 +408,10 @@
     const links = [
       {
         title: "GetApps",
-        subtitle: "Xiaomi GetApps ဖွင့်ရန် (com.xiaomi.mipicks)",
-        url: "intent://home#Intent;scheme=mimarket;package=com.xiaomi.mipicks;end",
+        subtitle: "com.xiaomi.mipicks.DefaultAlias",
+        url: "intent:#Intent;package=com.xiaomi.mipicks;component=com.xiaomi.mipicks/com.xiaomi.mipicks.DefaultAlias;end",
         icon: icons.getapps,
-        isAndroidIntent: true,
-        alternatives: [
-          {
-            label: "mimarket://",
-            url: "mimarket://home",
-            isAndroidIntent: true
-          },
-          {
-            label: "android-app",
-            url: "intent://com.xiaomi.mipicks/#Intent;scheme=android-app;end",
-            isAndroidIntent: true
-          },
-          {
-            label: "DefaultAlias",
-            url: "intent:#Intent;package=com.xiaomi.mipicks;component=com.xiaomi.mipicks/com.xiaomi.mipicks.DefaultAlias;end",
-            isAndroidIntent: true
-          },
-          {
-            label: "MarketTabActivity",
-            url: "intent:#Intent;package=com.xiaomi.mipicks;component=com.xiaomi.mipicks/com.xiaomi.market.ui.MarketTabActivity;end",
-            isAndroidIntent: true
-          }
-        ]
+        isAndroidIntent: true
       },
       {
         title: "POCO Launcher",
