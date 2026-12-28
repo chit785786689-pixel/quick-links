@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Quick Links - အမြန်ဖွင့်ရန်</title>
+  <style>
+    :root {
+      --bg: #f3f5f9;
+      --surface: #ffffff;
+      --surface-hover: #f9fbff;
+      --text: #111827;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 8px 20px rgba(15, 23, 42, 0.11);
+      --icon-bg: #f3f4f6;
+      --accent: #2563eb;
+      --toast-bg: #111827;
+      --toast-text: #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --surface-hover: #273549;
+        --text: #f8fafc;
+        --text-muted: #94a3b8;
+        --border: #334155;
+        --shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+        --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.42);
+        --icon-bg: #0f172a;
+        --accent: #60a5fa;
+        --toast-bg: #f8fafc;
+        --toast-text: #0f172a;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #273549;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+      --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.42);
+      --icon-bg: #0f172a;
+      --accent: #60a5fa;
+      --toast-bg: #f8fafc;
+      --toast-text: #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Myanmar", sans-serif;
+      min-height: 100dvh;
+      padding: 20px 16px 36px;
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding: 4px 2px;
+    }
+
+    .header-title h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .header-title p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .theme-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .theme-btn:active {
+      transform: scale(0.94);
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background-color: var(--surface);
+      border-radius: 16px;
+      padding: 14px 18px;
+      text-decoration: none;
+      color: var(--text);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .link-card:hover {
+      background-color: var(--surface-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .link-card:active {
+      transform: scale(0.98);
+    }
+
+    .icon-box {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: var(--icon-bg);
+    }
+
+    .icon-box svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+
+    .card-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .label {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sublabel {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .chevron {
+      width: 20px;
+      height: 20px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      opacity: 0.7;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .link-card:hover .chevron {
+      transform: translateX(3px);
+      opacity: 1;
+    }
+
+    .device-note {
+      margin-top: 20px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--toast-bg);
+      color: var(--toast-text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: calc(100% - 32px);
+      text-align: center;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding: 36px 24px;
+      }
+      .wrapper {
+        max-width: 680px;
+      }
+      .container {
+        gap: 14px;
+      }
+      .link-card {
+        padding: 16px 22px;
+      }
+      .icon-box {
+        width: 54px;
+        height: 54px;
+      }
+      .icon-box svg {
+        width: 36px;
+        height: 36px;
+      }
+      .label {
+        font-size: 1.12rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <div class="header-title">
+        <h1>Quick Links</h1>
+        <p>အက်ပ်နှင့် ဝဘ်ဆိုက်များ အမြန်ဖွင့်ရန်</p>
+      </div>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle theme" title="အလင်း / အမှောင် ပြောင်းရန်">
+        <svg id="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <main class="container" id="link-list"></main>
+
+    <p class="device-note" id="device-note">
+      Android ဖုန်း Browser (Chrome) ဖြင့် ဖွင့်ပါက App Shortcut များကို တိုက်ရိုက်ဖွင့်နိုင်ပါသည်။
+    </p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const isAndroid = /Android/i.test(navigator.userAgent);
+
+    const icons = {
+      poco: `
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#FFD400"/>
+          <rect x="11" y="11" width="11" height="11" rx="3" fill="#18181B"/>
+          <rect x="26" y="11" width="11" height="11" rx="3" fill="#18181B"/>
+          <rect x="11" y="26" width="11" height="11" rx="3" fill="#18181B"/>
+          <circle cx="31.5" cy="31.5" r="5.5" fill="#18181B"/>
+        </svg>`,
+      settings: `
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#475569"/>
+          <path d="M24 16.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15zm0 11a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" fill="#F8FAFC"/>
+          <path d="M36.3 25.7c.1-.6.2-1.1.2-1.7s-.1-1.1-.2-1.7l3-2.3a.7.7 0 0 0 .2-.9l-2.8-4.9a.7.7 0 0 0-.9-.3l-3.5 1.4a12.6 12.6 0 0 0-2.9-1.7l-.5-3.7a.7.7 0 0 0-.7-.6h-5.6a.7.7 0 0 0-.7.6l-.5 3.7a12.6 12.6 0 0 0-2.9 1.7l-3.5-1.4a.7.7 0 0 0-.9.3l-2.8 4.9a.7.7 0 0 0 .2.9l3 2.3c-.1.6-.2 1.1-.2 1.7s.1 1.1.2 1.7l-3 2.3a.7.7 0 0 0-.2.9l2.8 4.9c.2.3.6.4.9.3l3.5-1.4c.9.7 1.9 1.3 2.9 1.7l.5 3.7c.1.3.4.6.7.6h5.6c.4 0 .7-.3.7-.6l.5-3.7c1-.4 2-1 2.9-1.7l3.5 1.4c.3.1.7 0 .9-.3l2.8-4.9a.7.7 0 0 0-.2-.9l-3-2.3zM24 31a7 7 0 1 1 0-14 7 7 0 0 1 0 14z" fill="#E2E8F0"/>
+        </svg>`,
+      google: `
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>`,
+      chrome: `
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="#FFFFFF"/>
+          <path fill="#EA4335" d="M24 2C15.9 2 8.8 6.4 5 13l9.5 16.4L24 13h19.1C39.4 6.4 32.2 2 24 2z"/>
+          <path fill="#34A853" d="M5 13C3.1 16.2 2 20 2 24c0 11.4 8.7 20.8 19.8 21.9l9.5-16.4L24 35 14.5 29.4 5 13z"/>
+          <path fill="#FBBC05" d="M24 13l9.5 5.5v11L21.8 45.9c.7.1 1.5.1 2.2.1 12.2 0 22-9.8 22-22 0-4-1.1-7.8-2.9-11H24z"/>
+          <circle cx="24" cy="24" r="10" fill="#FFFFFF"/>
+          <circle cx="24" cy="24" r="7.5" fill="#4285F4"/>
+        </svg>`,
+      maps: `
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path fill="#34A853" d="M24 4C15.7 4 9 10.7 9 19c0 10.7 12.9 22.8 14.2 24 .5.5 1.2.5 1.7 0C26.1 41.8 39 29.7 39 19c0-8.3-6.7-15-15-15z"/>
+          <path fill="#4285F4" d="M24 4c-4.7 0-8.9 2.2-11.6 5.5l7.2 6C20.7 14 22.3 13 24 13c3.3 0 6 2.7 6 6 0 1.4-.5 2.7-1.3 3.7l7.1 6C37.8 25.8 39 22.5 39 19c0-8.3-6.7-15-15-15z"/>
+          <path fill="#EA4335" d="M12.4 9.5C10.3 12.1 9 15.4 9 19c0 3.7 1.5 7.4 3.7 10.7l6.9-5.8c-.9-1.1-1.6-2.5-1.6-4.9 0-1.3.4-2.5 1.1-3.5l-6.7-6z"/>
+          <path fill="#FBBC05" d="M12.7 29.7c3.6 5.5 8.5 10.5 10.5 13.3.5.5 1.2.5 1.7 0 2.5-3.4 7.7-8.7 10.9-14.3l-7.1-6C27.6 24.1 25.9 25 24 25c-1.8 0-3.4-.8-4.4-2.1l-6.9 6.8z"/>
+          <circle cx="24" cy="19" r="5.5" fill="#FFFFFF"/>
+        </svg>`
+    };
+
+    const links = [
+      {
+        title: "POCO Launcher",
+        subtitle: "POCO ပင်မစခရင် ဖွင့်ရန်",
+        url: "intent://com.mi.android.globallauncher/#Intent;scheme=android-app;end",
+        fallbackUrl: "https://play.google.com/store/apps/details?id=com.mi.android.globallauncher",
+        icon: icons.poco,
+        isAndroidIntent: true
+      },
+      {
+        title: "Open Settings",
+        subtitle: "ဖုန်း Setting ဖွင့်ရန်",
+        url: "intent://com.android.settings/#Intent;scheme=android-app;end",
+        icon: icons.settings,
+        isAndroidIntent: true
+      },
+      {
+        title: "Google Search",
+        subtitle: "Google ရှာဖွေရန်",
+        url: "https://www.google.com",
+        icon: icons.google,
+        isAndroidIntent: false
+      },
+      {
+        title: "Open Chrome",
+        subtitle: "Chrome Browser ဖွင့်ရန်",
+        url: isAndroid
+          ? "intent://www.google.com/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fwww.google.com%2Fchrome%2F;end"
+          : "https://www.google.com/chrome/",
+        icon: icons.chrome,
+        isAndroidIntent: isAndroid
+      },
+      {
+        title: "Open Maps",
+        subtitle: "Google Maps မြေပုံဖွင့်ရန်",
+        url: "https://maps.google.com",
+        icon: icons.maps,
+        isAndroidIntent: false
+      }
+    ];
+
+    const container = document.getElementById("link-list");
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3200);
+    }
+
+    links.forEach((item) => {
+      const a = document.createElement("a");
+      a.className = "link-card";
+      a.href = item.url;
+
+      if (!item.isAndroidIntent) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      } else if (!isAndroid) {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          if (item.fallbackUrl) {
+            showToast(`${item.title} ကို Android ဖုန်းတွင် တိုက်ရိုက်ဖွင့်နိုင်ပါသည် (Play Store ဖွင့်ပေးနေပါသည်)`);
+            window.open(item.fallbackUrl, "_blank", "noopener,noreferrer");
+          } else {
+            showToast(`${item.title} ကို Android ဖုန်း Browser တွင်သာ တိုက်ရိုက်ဖွင့်နိုင်ပါသည်`);
+          }
+        });
+      }
+
+      a.innerHTML = `
+        <div class="icon-box">${item.icon}</div>
+        <div class="card-text">
+          <div class="label">${item.title}</div>
+          <div class="sublabel">${item.subtitle}</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      `;
+
+      container.appendChild(a);
+    });
+
+    if (isAndroid) {
+      document.getElementById("device-note").textContent =
+        "Android စက်ပစ္စည်းဖြစ်ကြောင်း တွေ့ရှိပါသည် — လင့်ခ်များကို နှိပ်၍ တိုက်ရိုက်ဖွင့်နိုင်ပါသည်။";
+    }
+
+    // Theme toggle
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+
+    function isDarkNow() {
+      const explicit = root.getAttribute("data-theme");
+      if (explicit) return explicit === "dark";
+      return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    }
+
+    function updateThemeIcon() {
+      if (isDarkNow()) {
+        themeIcon.innerHTML = `
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        `;
+      } else {
+        themeIcon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+      }
+    }
+
+    try {
+      const saved = localStorage.getItem("ql-theme");
+      if (saved === "dark" || saved === "light") {
+        root.setAttribute("data-theme", saved);
+      }
+    } catch (_) {}
+
+    updateThemeIcon();
+
+    themeToggle.addEventListener("click", () => {
+      const next = isDarkNow() ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("ql-theme", next); } catch (_) {}
+      updateThemeIcon();
+    });
+  </script>
+</body>
+</html>
