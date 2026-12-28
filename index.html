@@ -9,6 +9,8 @@
       --bg: #f3f5f9;
       --surface: #ffffff;
       --surface-hover: #f9fbff;
+      --pill-bg: #f1f5f9;
+      --pill-hover: #e2e8f0;
       --text: #111827;
       --text-muted: #6b7280;
       --border: #e5e7eb;
@@ -16,6 +18,9 @@
       --shadow-hover: 0 8px 20px rgba(15, 23, 42, 0.11);
       --icon-bg: #f3f4f6;
       --accent: #2563eb;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #92400e;
       --toast-bg: #111827;
       --toast-text: #ffffff;
     }
@@ -25,6 +30,8 @@
         --bg: #0f172a;
         --surface: #1e293b;
         --surface-hover: #273549;
+        --pill-bg: #0f172a;
+        --pill-hover: #334155;
         --text: #f8fafc;
         --text-muted: #94a3b8;
         --border: #334155;
@@ -32,6 +39,9 @@
         --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.42);
         --icon-bg: #0f172a;
         --accent: #60a5fa;
+        --warn-bg: #292111;
+        --warn-border: #78350f;
+        --warn-text: #fde68a;
         --toast-bg: #f8fafc;
         --toast-text: #0f172a;
       }
@@ -41,6 +51,8 @@
       --bg: #0f172a;
       --surface: #1e293b;
       --surface-hover: #273549;
+      --pill-bg: #0f172a;
+      --pill-hover: #334155;
       --text: #f8fafc;
       --text-muted: #94a3b8;
       --border: #334155;
@@ -48,6 +60,9 @@
       --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.42);
       --icon-bg: #0f172a;
       --accent: #60a5fa;
+      --warn-bg: #292111;
+      --warn-border: #78350f;
+      --warn-text: #fde68a;
       --toast-bg: #f8fafc;
       --toast-text: #0f172a;
     }
@@ -120,28 +135,64 @@
       gap: 12px;
     }
 
+    .card-group {
+      background-color: var(--surface);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .card-group:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
     .link-card {
       display: flex;
       align-items: center;
       gap: 16px;
-      background-color: var(--surface);
-      border-radius: 16px;
       padding: 14px 18px;
       text-decoration: none;
       color: var(--text);
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      transition: background-color 0.15s ease;
     }
 
     .link-card:hover {
       background-color: var(--surface-hover);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-hover);
     }
 
     .link-card:active {
-      transform: scale(0.98);
+      background-color: var(--pill-bg);
+    }
+
+    .alt-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0 18px 14px 84px;
+    }
+
+    .alt-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .alt-pill:hover {
+      background: var(--pill-hover);
+    }
+
+    .alt-pill:active {
+      transform: scale(0.96);
     }
 
     .icon-box {
@@ -198,13 +249,27 @@
 
     .device-note {
       margin-top: 20px;
-      padding: 12px 14px;
-      border-radius: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
       background: var(--surface);
       border: 1px solid var(--border);
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       color: var(--text-muted);
-      text-align: center;
+      line-height: 1.65;
+    }
+
+    .device-note.warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .device-note strong {
+      color: var(--text);
+    }
+
+    .device-note.warn strong {
+      color: var(--warn-text);
     }
 
     .toast {
@@ -229,6 +294,12 @@
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      .alt-links {
+        padding: 0 14px 14px 14px;
+      }
     }
 
     @media (min-width: 768px) {
@@ -274,15 +345,15 @@
 
     <main class="container" id="link-list"></main>
 
-    <p class="device-note" id="device-note">
-      Android ဖုန်း Browser (Chrome) ဖြင့် ဖွင့်ပါက App Shortcut များကို တိုက်ရိုက်ဖွင့်နိုင်ပါသည်။
-    </p>
+    <div class="device-note" id="device-note"></div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const isAndroid = /Android/i.test(navigator.userAgent);
+    const ua = navigator.userAgent || "";
+    const isAndroid = /Android/i.test(ua);
+    const isWebView = /; wv\)|FBAN|FBAV|Instagram|Line\/|Viber|Telegram/i.test(ua);
 
     const icons = {
       poco: `
@@ -332,14 +403,43 @@
         url: "intent://com.mi.android.globallauncher/#Intent;scheme=android-app;end",
         fallbackUrl: "https://play.google.com/store/apps/details?id=com.mi.android.globallauncher",
         icon: icons.poco,
-        isAndroidIntent: true
+        isAndroidIntent: true,
+        alternatives: [
+          {
+            label: "နည်းလမ်း ၂ (android-app)",
+            url: "android-app://com.mi.android.globallauncher",
+            isAndroidIntent: true
+          },
+          {
+            label: "Play Store",
+            url: "https://play.google.com/store/apps/details?id=com.mi.android.globallauncher",
+            isAndroidIntent: false
+          }
+        ]
       },
       {
         title: "Open Settings",
-        subtitle: "ဖုန်း Setting ဖွင့်ရန်",
+        subtitle: "ဖုန်း Setting ဖွင့်ရန် (မပွင့်ပါက အောက်ပါ နည်းလမ်းများ စမ်းကြည့်ပါ)",
         url: "intent://com.android.settings/#Intent;scheme=android-app;end",
         icon: icons.settings,
-        isAndroidIntent: true
+        isAndroidIntent: true,
+        alternatives: [
+          {
+            label: "နည်းလမ်း ၂ (android-app)",
+            url: "android-app://com.android.settings",
+            isAndroidIntent: true
+          },
+          {
+            label: "နည်းလမ်း ၃ (ACTION_SETTINGS)",
+            url: "intent:#Intent;action=android.settings.SETTINGS;end",
+            isAndroidIntent: true
+          },
+          {
+            label: "နည်းလမ်း ၄ (Package)",
+            url: "intent:#Intent;package=com.android.settings;end",
+            isAndroidIntent: true
+          }
+        ]
       },
       {
         title: "Google Search",
@@ -374,28 +474,36 @@
       toastEl.textContent = message;
       toastEl.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3200);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3500);
     }
 
-    links.forEach((item) => {
-      const a = document.createElement("a");
-      a.className = "link-card";
-      a.href = item.url;
-
-      if (!item.isAndroidIntent) {
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-      } else if (!isAndroid) {
-        a.addEventListener("click", (e) => {
+    function wireIntentBehavior(anchor, itemTitle, isIntent, fallbackUrl) {
+      if (!isIntent) {
+        anchor.target = "_blank";
+        anchor.rel = "noopener noreferrer";
+        return;
+      }
+      if (!isAndroid) {
+        anchor.addEventListener("click", (e) => {
           e.preventDefault();
-          if (item.fallbackUrl) {
-            showToast(`${item.title} ကို Android ဖုန်းတွင် တိုက်ရိုက်ဖွင့်နိုင်ပါသည် (Play Store ဖွင့်ပေးနေပါသည်)`);
-            window.open(item.fallbackUrl, "_blank", "noopener,noreferrer");
+          if (fallbackUrl) {
+            showToast(`${itemTitle} ကို Android ဖုန်းတွင် တိုက်ရိုက်ဖွင့်နိုင်ပါသည် (Play Store ဖွင့်ပေးနေပါသည်)`);
+            window.open(fallbackUrl, "_blank", "noopener,noreferrer");
           } else {
-            showToast(`${item.title} ကို Android ဖုန်း Browser တွင်သာ တိုက်ရိုက်ဖွင့်နိုင်ပါသည်`);
+            showToast(`${itemTitle} ကို Android ဖုန်း Browser တွင်သာ တိုက်ရိုက်ဖွင့်နိုင်ပါသည်`);
           }
         });
       }
+    }
+
+    links.forEach((item) => {
+      const group = document.createElement("div");
+      group.className = "card-group";
+
+      const a = document.createElement("a");
+      a.className = "link-card";
+      a.href = item.url;
+      wireIntentBehavior(a, item.title, item.isAndroidIntent, item.fallbackUrl);
 
       a.innerHTML = `
         <div class="icon-box">${item.icon}</div>
@@ -408,12 +516,36 @@
         </svg>
       `;
 
-      container.appendChild(a);
+      group.appendChild(a);
+
+      if (item.alternatives && item.alternatives.length > 0) {
+        const altWrap = document.createElement("div");
+        altWrap.className = "alt-links";
+        item.alternatives.forEach((alt) => {
+          const pill = document.createElement("a");
+          pill.className = "alt-pill";
+          pill.href = alt.url;
+          pill.textContent = alt.label;
+          wireIntentBehavior(pill, item.title, alt.isAndroidIntent, item.fallbackUrl);
+          altWrap.appendChild(pill);
+        });
+        group.appendChild(altWrap);
+      }
+
+      container.appendChild(group);
     });
 
-    if (isAndroid) {
-      document.getElementById("device-note").textContent =
-        "Android စက်ပစ္စည်းဖြစ်ကြောင်း တွေ့ရှိပါသည် — လင့်ခ်များကို နှိပ်၍ တိုက်ရိုက်ဖွင့်နိုင်ပါသည်။";
+    const noteEl = document.getElementById("device-note");
+    if (isAndroid && isWebView) {
+      noteEl.classList.add("warn");
+      noteEl.innerHTML =
+        "<strong>သတိပြုရန်:</strong> လက်ရှိ App အတွင်း Browser (In-App Browser) ဖြင့် ဖွင့်ထားသောကြောင့် Settings / App Shortcut များ ပွင့်မည်မဟုတ်ပါ။ ညာဘက်အပေါ် <strong>⋮</strong> ကိုနှိပ်ပြီး <strong>Open in Chrome</strong> ဖြင့် ပြောင်းဖွင့်ပါ။";
+    } else if (isAndroid) {
+      noteEl.innerHTML =
+        "<strong>မှတ်ချက်:</strong> Android ဗားရှင်းအသစ်များ (Android 13/14/15) နှင့် Chrome အသစ်များတွင် လုံခြုံရေးကန့်သတ်ချက်ကြောင့် ဝဘ်စာမျက်နှာမှ ဖုန်း <strong>Settings</strong> ကို တိုက်ရိုက်ဖွင့်ခြင်းအား စနစ်က ပိတ်ထားတတ်ပါသည်။ မပွင့်ပါက <strong>နည်းလမ်း ၂ / ၃ / ၄</strong> ကို စမ်းနှိပ်ကြည့်ပါ။";
+    } else {
+      noteEl.innerHTML =
+        "Android ဖုန်း <strong>Chrome Browser</strong> ဖြင့် ဖွင့်ပါက App Shortcut များကို စမ်းသပ်အသုံးပြုနိုင်ပါသည်။";
     }
 
     // Theme toggle
